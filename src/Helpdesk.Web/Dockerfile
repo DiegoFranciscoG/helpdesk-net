@@ -17,8 +17,8 @@ COPY src/Helpdesk.Web/ src/Helpdesk.Web/
 RUN dotnet publish src/Helpdesk.Web/Helpdesk.Web.csproj -c Release -o /out --no-restore \
     && rm -f /out/wwwroot/appsettings.json /out/wwwroot/appsettings.json.br /out/wwwroot/appsettings.json.gz
 
-# 2) nginx 1.30 (rama estable) sin privilegios: usuario 101, puerto 8080.
-FROM nginxinc/nginx-unprivileged:1.30.6-alpine3.24
+# 2) nginx 1.30 (rama estable) sin privilegios: usuario 101, puerto 8080. Imagen oficial en nginx/ (nginxinc/ ya no se mantiene).
+FROM nginx/nginx-unprivileged:1.30.9-alpine3.24
 # The upstream image is rebuilt only every few weeks: apply Alpine's security fixes at build time.
 USER root
 RUN apk upgrade --no-cache
