@@ -3,7 +3,7 @@
 # Todas las imágenes con versión exacta (nunca "latest").
 
 # 1) Compilar y publicar con el SDK de .NET 10. Primero solo los .csproj: la restauración queda en caché.
-FROM mcr.microsoft.com/dotnet/sdk:10.0.401-noble AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405-noble AS build
 WORKDIR /src
 COPY global.json Directory.Build.props Directory.Packages.props .editorconfig ./
 COPY src/Helpdesk.Domain/Helpdesk.Domain.csproj src/Helpdesk.Domain/
@@ -22,7 +22,7 @@ RUN dotnet publish src/Helpdesk.Api/Helpdesk.Api.csproj -c Release -o /app --no-
 
 # 2) Runtime: ASP.NET Core 10.0.12 sobre Ubuntu Noble "chiseled" (sin shell ni gestor de paquetes, usuario
 #    no root "app"). La variante "-extra" conserva ICU y tzdata: la API calcula el SLA en America/Guayaquil.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.12-noble-chiseled-extra
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16-noble-chiseled-extra
 WORKDIR /app
 COPY --from=build /app .
 # Carpeta de adjuntos fuera de la base de datos, propiedad del usuario sin privilegios (montar un volumen aquí).
